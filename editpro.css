@@ -1,0 +1,249 @@
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f9f2f9;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  min-width: 400px !important;
+  margin: 90px auto;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(171, 71, 188, 0.25);
+  border: 1px solid #e1bee7;
+  margin-bottom: 50px;
+}
+
+h1 {
+  color: #7b1fa2;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 30px;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #e1bee7;
+  padding-bottom: 15px;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #6a1b9a;
+  font-size: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e1bee7;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+input:focus {
+  border-color: #ab47bc;
+  box-shadow: 0 0 0 2px rgba(171, 71, 188, 0.2);
+  outline: none;
+}
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #7b1fa2;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  margin: 15px 0;
+  transition: color 0.3s ease;
+}
+
+.back-link i {
+  font-size: 18px;
+}
+
+.back-link:hover {
+  color: #ab47bc;
+  text-decoration: underline;
+}
+
+.back-btn {
+  text-decoration: none;
+  color: #6a1b9a;
+  height: 40px;
+  width: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  margin-bottom: 20px;
+}
+
+.back-btn:hover {
+  background-color: #6a1b9a;
+  color: #fff;
+  transform: translateX(-5px);
+}
+
+/* New styles for profile view and edit functionality */
+.profile-details {
+  padding: 10px;
+}
+
+.profile-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #e1bee7;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-label {
+  font-weight: 500;
+  color: #6a1b9a;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.profile-value {
+  font-size: 18px;
+  color: #333;
+  padding-left: 5px;
+}
+
+.edit-btn {
+  width: 50%;
+  padding: 14px;
+  background: #6a1b9a;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  text-decoration: none;
+  text-align: center;
+  margin: 2px auto;
+  margin-top: 20px;
+}
+
+.edit-btn:hover {
+  transform: translateY(-2px);
+  text-decoration: none !important;
+  box-shadow: 0 4px 8px rgba(171, 71, 188, 0.3);
+}
+
+.cancel-btn {
+  width: 40%;
+  padding: 10px;
+  background: #d73939;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px !important;
+  text-decoration: none;
+  text-align: center;
+  margin: 2px auto;
+}
+
+.cancel-btn:hover {
+  transform: translateY(-2px);
+  text-decoration: none !important;
+  box-shadow: 0 4px 8px rgba(171, 71, 188, 0.3);
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.save-btn {
+  width: 43%;
+  padding: 14px;
+  background: #6a1b9a;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-self: center !important;
+  align-items: center !important;
+  gap: 10px;
+  margin-top: 25px;
+  text-decoration: none;
+  text-align: center;
+  margin: 2px auto;
+
+}
+.save-btn:hover {
+  transform: translateY(-2px);
+  text-decoration: none !important;
+  box-shadow: 0 4px 8px rgba(171, 71, 188, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container {
+    margin: 50px 20px;
+    padding: 20px;
+  }
+  
+  h1 {
+    font-size: 26px;
+  }
+  
+  .back-btn {
+    top: 15px;
+    left: 15px;
+  }
+  
+  .profile-value {
+    font-size: 16px;
+  }
+
+  .save-btn {
+    margin: 2px auto;
+    justify-content: center;
+    align-items: center;
+  }
+}

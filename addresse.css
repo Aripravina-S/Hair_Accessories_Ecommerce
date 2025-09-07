@@ -1,0 +1,237 @@
+/* Premium Elegant Address Page Styles */
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f4ebf6;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 70px auto;
+  padding: 20px;
+  background-color: #f4ebf6 !important;
+  width: 100%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  margin-bottom: 150px;
+  margin-top: 200px;
+}
+
+h1 {
+  color: #7b1fa2;
+  font-size: 32px;
+  font-weight: 300;
+  margin-bottom: 30px;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #e1bee7;
+  padding-bottom: 15px;
+}
+
+h3 {
+  color: #6a1b9a;
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 12px 0;
+}
+
+p {
+  margin: 0 0 7px 0;
+  color: #444;
+}
+
+/* Address Grid */
+.address-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 25px;
+}
+
+/* Add Address Card */
+.add-address-card {
+  border: 2px dashed #ce93d8;
+  border-radius: 12px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 270px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(206, 147, 216, 0.1);
+}
+
+.add-address-card:hover {
+  transform: translateY(-5px);
+  border-color: #ab47bc;
+  box-shadow: 0 8px 16px rgba(171, 71, 188, 0.15);
+}
+
+.add-icon {
+  font-size: 54px;
+  color: #6a1b9a;
+  margin-bottom: 15px;
+  transition: color 0.3s ease;
+}
+
+.add-text {
+  color: #7b1fa2;
+  font-size: 18px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.add-address-link:hover .add-icon,
+.add-address-link:hover .add-text {
+  color: #6a1b9a;
+}
+
+/* Address Cards */
+.address-card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(206, 147, 216, 0.2);
+  border: 1px solid #e1bee7;
+}
+
+.address-card:hover {
+  box-shadow: 0 8px 20px rgba(171, 71, 188, 0.25);
+  transform: translateY(-5px);
+}
+
+.default-badge {
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 15px;
+  background-color: #7b1fa2;
+  padding: 5px 12px;
+  border-radius: 20px;
+  position: absolute;
+  top: -12px;
+  left: 20px;
+}
+
+.address-content {
+  margin-bottom: 25px;
+  margin-top: 10px;
+}
+
+.delivery-link {
+  color: #ab47bc;
+  cursor: pointer;
+  margin-top: 15px;
+  font-weight: 500;
+  font-size: 14px;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.delivery-link:hover {
+  color: #6a1b9a;
+  text-decoration: underline;
+}
+
+/* Address Actions */
+.address-actions {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  padding-top: 15px;
+  border-top: 1px solid #e1bee7;
+}
+
+.action-link {
+  color:  #6a1b9a;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.action-link:hover {
+  color: #6a1b9a;
+  text-decoration: underline;
+}
+
+.separator {
+  color: #ce93d8;
+  margin: 0 12px;
+}
+
+/* Add Address Link */
+.add-address-link {
+  text-decoration: none;
+  display: block;
+  color: inherit;
+}
+
+/* Default Address Button */
+.action-link.default-active {
+  color: #6a1b9a;
+  font-weight: bold;
+  cursor: default;
+}
+
+.action-link.default-active:hover {
+  text-decoration: none;
+}
+
+/* Prevent clicks on the disabled button */
+.action-link[disabled] {
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .address-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .address-card {
+    padding: 20px;
+  }
+  
+  .container {
+    padding: 15px;
+    margin: 20px auto;
+  }
+  
+  h1 {
+    font-size: 26px;
+  }
+}
+
+
+.back-btn {
+  text-decoration: none;
+  color: #6a1b9a;
+  height: 40px;
+  width: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.back-btn:hover {
+  background-color: #6a1b9a;
+  color: #fff;
+  transform: translateX(-5px);
+}

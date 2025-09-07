@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+  <title>Admin Dashboard</title>
+</head>
+
+<body>
+  <!-- Hamburger Menu Icon -->
+  <div class="menu-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Overlay for mobile view -->
+  <div class="overlay"></div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">
+      <i class="fa-solid fa-gauge-high"></i>
+      <span>Admin Panel</span>
+    </div>
+    <div class="user-profile">
+      <div class="avatar">
+        <i class="fa-solid fa-user"></i>
+      </div>
+      <span>Welcome Admin</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="home.php" class="home-link" data-content="home"><i class="fa-solid fa-house"></i> <span>Home</span></a></li>
+      <li><a href="product.php" data-content="product"><i class="fa-solid fa-plus"></i> <span>Add Product</span></a></li>
+      <li><a href="productT.php" data-content="productT"><i class="fa-solid fa-eye"></i> <span>View/Edit Product</span></a></li>
+      <li><a href="inventory.php" data-content="inventory"><i class="fa-solid fa-boxes"></i> <span>Inventory</span></a></li>
+      <li><a href="purchase.php" data-content="purchase"><i class="fa-solid fa-file-invoice"></i> <span>Purchase Report</span></a></li>
+      <li><a href="sales.php" data-content="sales"><i class="fa-solid fa-chart-line"></i> <span>Sales Report</span></a></li>
+      <li><a href="adddealer.php" data-content="adddealer"><i class="fa-solid fa-user-plus"></i> <span>Add Dealer</span></a></li>
+      <li><a href="updatestock.php" data-content="updatestock"><i class="fa-solid fa-box"></i> <span>Update Stock</span></a></li>
+      <li><a href="orderhistory.php" data-content="orderhistory"><i class="fa-solid fa-history"></i> <span>Order History</span></a></li>
+    </ul>
+    <!-- Logout Button -->
+    <button class="logout-btn" onclick="logout()">
+      <i class="fa-solid fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="main-content" id="main-content">
+    <!-- Header area -->
+    <div class="header">
+      <div class="page-title">Dashboard</div>
+      <div class="header-actions">
+        <div class="date-time">
+          <i class="fa-solid fa-calendar-alt"></i>
+          <span id="current-date">Mar 14, 2025</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Content area with iframe -->
+    <div class="content-container">
+      <iframe src="home.php" id="default-content"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // Update page title based on current section
+    function updatePageTitle(contentKey) {
+      const pageTitle = document.querySelector('.page-title');
+      const capitalizedTitle = contentKey.charAt(0).toUpperCase() + contentKey.slice(1);
+      pageTitle.textContent = capitalizedTitle;
+    }
+    
+    // Display current date
+    function setCurrentDate() {
+      const dateElement = document.getElementById('current-date');
+      const now = new Date();
+      const options = { year: 'numeric', month: 'short', day: 'numeric' };
+      dateElement.textContent = now.toLocaleDateString('en-US', options);
+    }
+    
+    // Handle active menu item and content update
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        // Remove 'active' class from all links
+        document.querySelectorAll(".nav-links a").forEach(navLink => navLink.classList.remove("active"));
+
+        // Add 'active' class to the clicked link
+        this.classList.add("active");
+
+        // Get the content name (file) to load
+        const contentKey = this.getAttribute("data-content");
+        const contentUrl = `${contentKey}.php`; // URL of the page to load
+        
+        // Update page title
+        updatePageTitle(contentKey);
+
+        // Store the last clicked content in localStorage
+        localStorage.setItem("lastContent", contentKey);
+
+        // Show the iframe content and update the source
+        const iframe = document.getElementById("default-content");
+        iframe.style.visibility = 'hidden'; // Hide iframe before loading content
+        iframe.onload = () => {
+          iframe.style.visibility = 'visible'; // Show iframe after loading
+        };
+        iframe.src = contentUrl;
+      });
+    });
+
+    // Check if a last content is stored in localStorage
+    window.onload = () => {
+      const lastContent = localStorage.getItem("lastContent");
+      const iframe = document.getElementById("default-content");
+      
+      setCurrentDate();
+
+      if (lastContent && lastContent !== 'home') {
+        // Load the stored content page
+        const contentUrl = `${lastContent}.php`;
+        
+        // Update page title
+        updatePageTitle(lastContent);
+
+        iframe.style.visibility = 'hidden'; // Hide iframe before loading content
+        iframe.onload = () => {
+          iframe.style.visibility = 'visible'; // Show iframe after loading
+        };
+        iframe.src = contentUrl;
+
+        // Set the corresponding link as active
+        document.querySelectorAll(".nav-links a").forEach(link => {
+          if (link.getAttribute("data-content") === lastContent) {
+            link.classList.add("active");
+          }
+        });
+      } else {
+        // If no last content, or it's 'home', ensure 'Home' remains active
+        document.querySelector(".home-link").classList.add("active");
+        updatePageTitle('Dashboard');
+      }
+    };
+
+    // Logout function
+    function logout() {
+      // Clear the lastContent from localStorage so that it doesn't load a previous page on login
+      localStorage.removeItem("lastContent");
+
+      // Redirect to the login page
+      window.location.href = "admin.php";
+    }
+
+    // Mobile responsive sidebar toggle
+    document.addEventListener('DOMContentLoaded', function () {
+      const menuToggle = document.querySelector('.menu-toggle');
+      const sidebar = document.querySelector('.sidebar');
+      const overlay = document.querySelector('.overlay');
+
+      menuToggle.addEventListener('click', function () {
+        sidebar.classList.toggle('active');
+        menuToggle.classList.toggle('active');
+        overlay.classList.toggle('active');
+        document.body.classList.toggle('sidebar-open');
+      });
+
+      overlay.addEventListener('click', function () {
+        sidebar.classList.remove('active');
+        menuToggle.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.classList.remove('sidebar-open');
+      });
+
+      // Close sidebar when clicking outside on larger screens
+      document.addEventListener('click', function (event) {
+        const isClickInsideSidebar = sidebar.contains(event.target);
+        const isClickOnMenuToggle = menuToggle.contains(event.target);
+
+        if (!isClickInsideSidebar && !isClickOnMenuToggle && window.innerWidth > 768) {
+          sidebar.classList.remove('active');
+          menuToggle.classList.remove('active');
+          overlay.classList.remove('active');
+          document.body.classList.remove('sidebar-open');
+        }
+      });
+
+      // Handle window resize
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 1024) {
+          sidebar.classList.remove('active');
+          menuToggle.classList.remove('active');
+          overlay.classList.remove('active');
+          document.body.classList.remove('sidebar-open');
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>

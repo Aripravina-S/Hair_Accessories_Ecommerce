@@ -1,0 +1,1771 @@
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f5fd !important;
+  color: #333;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 70px auto;
+  padding: 20px;
+  background-color: #f9f5fd !important;
+  width: 100%;
+}
+
+h1 {
+  color: #6a1b9a;
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+  position: relative;
+  padding-bottom: 5px;
+  flex-grow: 1;
+}
+
+h1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(135deg, #7b1fa2 0%, #a15aff 100%);
+}
+
+.back-btn {
+  text-decoration: none;
+  color: #6a1b9a;
+  height: 40px;
+  width: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.back-btn:hover {
+  background-color: #6a1b9a;
+  color: #fff;
+  transform: translateX(-5px);
+}
+
+/* Sorting options */
+.sorting-container {
+  position: relative;
+  margin-left: auto;
+}
+
+#sort-select {
+  padding: 8px 12px;
+  border: 2px solid #a15aff;
+  border-radius: 25px;
+  background-color: #fff;
+  color: #6a1b9a;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  font-size: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 30px;
+}
+
+.sorting-container::after {
+  content: "\f0d7";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6a1b9a;
+  pointer-events: none;
+}
+
+/* Stats section */
+.wishlist-stats {
+  display: flex;
+  margin-bottom: 20px;
+  background: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #666;
+}
+
+.stat-item span {
+  font-weight: 700;
+  font-size: 16px;
+  color: #6a1b9a;
+  margin-right: 5px;
+}
+
+.price-alert {
+  color: #ff5722;
+  font-weight: 500;
+}
+
+.price-alert i {
+  margin-right: 5px;
+}
+
+/* Category section */
+.category-section {
+  margin-bottom: 30px;
+}
+
+.category-title {
+  font-size: 1.5rem;
+  color: #6a1b9a !important;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e0e0e0;
+  position: relative;
+}
+
+/* Wishlist list */
+.wishlist-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 10px 0;
+}
+
+/* Wishlist item */
+.wishlist-item {
+  border: none;
+  border-radius: 15px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.wishlist-item.item-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wishlist-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.wishlist-item.item-removing {
+  opacity: 0;
+  transform: translateX(100px);
+  transition: all 0.3s ease;
+}
+
+.wishlist-item.item-moving {
+  opacity: 0;
+  transform: translateY(-100px);
+  transition: all 0.3s ease;
+}
+
+/* Product image */
+.product-image-container {
+  position: relative;
+  overflow: hidden;
+  padding-top: 10px;
+}
+
+.wishlist-item img {
+  max-width: 90%;
+  height: 200px;
+  object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.wishlist-item:hover img {
+  transform: scale(1.05);
+}
+
+/* Discount tag */
+/* Remove or modify these styles */
+.discount-tag {
+  position: relative; /* Changed from absolute */
+  top: auto;
+  left: auto;
+  background: #f8f4ff !important; 
+  color: #ff1744 !important;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 4px;
+  z-index: 1;
+  display: inline-block;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* Out of stock overlay */
+.out-of-stock-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+/* Product actions */
+.product-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: white;
+  border: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  transform: scale(1.1);
+}
+
+.remove-btn:hover {
+  background-color: #ff1744;
+  color: white;
+}
+
+.share-btn:hover {
+  background-color: #6a1b9a;
+  color: white;
+}
+
+/* Product info */
+.product-info {
+  padding: 15px;
+  text-align: center;
+}
+
+.added-date {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+.price-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #545252;
+  font-size: 14px;
+  font-size: 0.9rem;
+}
+
+.current-price {
+  color: #6a1b9a;
+  font-weight: 600;
+  font-size: 1rem;
+  justify-self: center;
+  color: green;
+  
+}
+
+/* Stock status */
+.stock-status-container {
+  margin-bottom: 20px !important;
+  width: 100px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.stock-status {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 12px;
+  display: inline-block;
+}
+.in-stock {
+  color: #4caf50;
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+.low-stock {
+  color: #ff9800;
+  background-color: rgba(255, 152, 0, 0.1);
+}
+
+.out-of-stock {
+  color: #f44336;
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+
+
+.move-to-cart-btn,
+.price-alert-btn,
+.notify-btn {
+  padding: 8px 15px;
+  border-radius: 25px;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.move-to-cart-btn {
+  background-color: #6a1b9a;
+  color: white;
+  border: none;
+}
+
+.move-to-cart-btn:hover {
+  background-color: #5d1089;
+  transform: translateY(-2px);
+}
+
+.price-alert-btn,
+.notify-btn {
+  background-color: transparent;
+  color: #6a1b9a;
+  border: 1px solid #6a1b9a;
+}
+
+.price-alert-btn:hover,
+.notify-btn:hover {
+  background-color: rgba(106, 27, 154, 0.1);
+}
+
+.price-alert-btn.active {
+  background-color: #4caf50;
+  color: white;
+  border-color: #4caf50;
+}
+
+/* Empty wishlist */
+.empty-wishlist {
+  text-align: center;
+  padding: 50px 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.empty-wishlist-icon {
+  font-size: 60px;
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+.empty-wishlist h2 {
+  color: #6a1b9a;
+  margin-bottom: 10px;
+}
+
+.empty-wishlist p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.shop-now-btn {
+  display: inline-block;
+  background-color: #6a1b9a;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.shop-now-btn:hover {
+  background-color: #5d1089;
+  transform: translateY(-2px);
+}
+
+/* Add all to cart button */
+.add-all-btn {
+  background-color: #6a1b9a;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 25px;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 15px;
+}
+
+.add-all-btn:hover {
+  background-color: #5d1089;
+  transform: translateY(-2px);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  overflow: auto;
+}
+
+.modal-content {
+  background-color: white;
+  margin: 15% auto;
+  padding: 20px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  animation: modalFadeIn 0.3s;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #333;
+}
+
+.modal h2 {
+  color: #6a1b9a;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.share-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.share-option {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.share-option:hover {
+  transform: translateY(-2px);
+}
+
+.whatsapp {
+  background-color: #25d366;
+  color: white;
+}
+
+.facebook {
+  background-color: #1877f2;
+  color: white;
+}
+
+.twitter {
+  background-color: #1da1f2;
+  color: white;
+}
+
+.email {
+  background-color: #ea4335;
+  color: white;
+}
+
+.copy-link {
+  background-color: #6a1b9a;
+  color: white;
+  grid-column: span 2;
+}
+
+/* Success message */
+.success-message {
+  position: fixed;
+  top: 20px; /* Changed from 60px to 20px to appear closer to the top */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #4caf50;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  z-index: 1001;
+  width: auto; /* Changed from 200px to auto to accommodate longer messages */
+  max-width: 80%; /* Ensure it doesn't get too wide */
+  text-align: center;
+  white-space: nowrap;
+}
+
+.success-message.show {
+  opacity: 1;
+}
+
+.success-message.error {
+  background-color: #f44336;
+}
+/* Responsive design */
+@media (max-width: 768px) {
+  .container {
+    margin: 20px auto;
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+
+  .back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+  }
+
+  .sorting-container {
+    margin: 0;
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .add-all-btn {
+    margin: 10px 0 0 0;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .wishlist-stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+  }
+
+  .modal-content {
+    margin: 30% auto;
+    width: 85%;
+  }
+}
+
+/* Product out of stock styles */
+.product-out-of-stock {
+  opacity: 0.7;
+}
+/* Make sure out-of-stock products are visible */
+.wishlist-item.product-out-of-stock {
+  opacity: 0.8; /* Slightly dimmed but still visible */
+  display: block; /* Ensure it's displayed */
+}
+
+/* Style for out-of-stock status */
+.stock-status.out-of-stock {
+  background-color: #ffecec;
+  color: #e74c3c;
+  border: 1px solid #e74c3c;
+}
+
+/* Center the stock status */
+.stock-status-container {
+  margin-bottom: 12px;
+  width: 100px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.stock-status {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 12px;
+  display: inline-block;
+}
+/* Add these new styles to your existing wish.css file */
+
+/* Priority tags */
+.priority-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.priority-high {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.priority-medium {
+  background-color: #fff8e1;
+  color: #ff8f00;
+}
+
+.priority-low {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+/* Reminder tags */
+.reminder-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  background-color: #e3f2fd;
+  color: #1565c0;
+  margin-right: 5px;
+}
+
+.reminder-soon {
+  background-color: #fff3e0;
+  color: #e65100;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Notes container */
+.notes-container {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #555;
+  background-color: #f5f5f5;
+  padding: 8px;
+  border-radius: 5px;
+  position: relative;
+}
+
+.edit-notes-btn {
+  background: none;
+  border: none;
+  color: #6a1b9a;
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Dropdown actions */
+.dropdown-actions {
+  position: relative;
+  margin-top: 10px;
+}
+
+.dropdown-toggle {
+  background: none;
+  border: 1px solid #ddd;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #666;
+}
+
+.dropdown-toggle:hover {
+  background-color: #f5f5f5;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 180px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  z-index: 1;
+  right: 0;
+  padding: 5px 0;
+}
+
+.dropdown-menu button {
+  width: 100%;
+  padding: 8px 15px;
+  text-align: left;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #333;
+}
+
+.dropdown-menu button:hover {
+  background-color: #f5f5f5;
+}
+
+/* Modal forms */
+.modal-content form {
+  margin-top: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #555;
+}
+
+.form-control {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+textarea.form-control {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.save-btn {
+  background-color: #6a1b9a;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.clear-btn {
+  background-color: #f5f5f5;
+  color: #666;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  margin-right: 10px;
+}
+
+.save-btn:hover {
+  background-color: #5d1089;
+}
+
+.clear-btn:hover {
+  background-color: #e0e0e0;
+}
+
+/* Priority options in modal */
+.priority-options {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.priority-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.priority-option input[type="radio"] {
+  margin-bottom: 8px;
+}
+
+/* Share link container */
+.share-link-container {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.share-link-container input {
+  flex-grow: 1;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.copy-btn {
+  background-color: #6a1b9a;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.copy-btn:hover {
+  background-color: #5d1089;
+}
+
+/* Stats grid */
+.wishlist-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.stat-card .stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #6a1b9a;
+  margin-bottom: 5px;
+}
+
+.stat-card .stat-label {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Priority filter */
+.priority-filter {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.priority-filter-btn {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background-color: #f0e5ff;
+  color: #6a1b9a;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.priority-filter-btn.active {
+  background-color: #6a1b9a;
+  color: white;
+}
+
+.priority-filter-btn:hover:not(.active) {
+  background-color: rgba(106, 27, 154, 0.2);
+}
+/* Action buttons */
+.wishlist-buttons {
+  display: flex;
+  flex-direction: row; /* Change from column to row */
+  gap: 10px;
+  flex-wrap: wrap; /* Allow buttons to wrap if needed */
+  justify-content: center; /* Center the buttons */
+  margin-top: 20px !important;
+}
+
+/* Adjust button width to fit side by side */
+.move-to-cart-btn,
+.price-alert-btn,
+.notify-btn {
+  padding: 8px 12px; /* Slightly reduce padding to fit better */
+  flex: 1; /* Allow buttons to grow equally */
+  min-width: 120px; /* Set a minimum width */
+}
+
+/* Updated dropdown styles */
+.dropdown-actions {
+  position: relative;
+  display: block;
+  margin-top: 10px;
+}
+
+.dropdown-toggle {
+  background-color: rgb(255, 255, 255);
+  border: none;
+  padding: 8px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+}
+
+.dropdown-toggle i {
+  font-size: 12px;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  background-color: white;
+  min-width: 180px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  z-index: 100;
+  padding: 5px 0;
+}
+
+.dropdown-menu button {
+  width: 100%;
+  text-align: left;
+  padding: 8px 15px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dropdown-menu button:hover {
+  background-color: #f5f5f5;
+}
+
+.dropdown-menu button i {
+  width: 18px;
+  text-align: center;
+}
+
+/* Product actions container */
+.product-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.priority-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.priority-high {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.priority-medium {
+  background-color: #fff8e1;
+  color: #ff8f00;
+}
+
+.priority-low {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.reminder-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  background-color: #e3f2fd;
+  color: #1565c0;
+  margin-right: 5px;
+}
+
+.reminder-soon {
+  background-color: #fff3e0;
+  color: #e65100;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.notes-container {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #555;
+  background-color: #f5f5f5;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+.edit-notes-btn {
+  background: none;
+  border: none;
+  color: #6a1b9a;
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.wishlist-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.stat-card .stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #6a1b9a;
+  margin-bottom: 5px;
+}
+
+.stat-card .stat-label {
+  font-size: 14px;
+  color: #666;
+}
+
+.priority-filter {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.priority-filter-btn {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background-color: #f0e5ff;
+  color: #6a1b9a;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.priority-filter-btn.active {
+  background-color: #6a1b9a;
+  color: white;
+}
+
+.priority-filter-btn:hover:not(.active) {
+  background-color: rgba(106, 27, 154, 0.2);
+}
+
+.wishlist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.display-sorting-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: auto;
+  margin-right: 20px;
+}
+
+.display-options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.display-option {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background-color: #fff;
+  color: #6a1b9a;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.display-option.active {
+  background-color: #6a1b9a;
+  color: white;
+}
+
+.display-option:hover:not(.active) {
+  background-color: rgba(106, 27, 154, 0.1);
+}
+
+.sorting-container {
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .wishlist-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .display-sorting-container {
+    margin: 0;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .sorting-container {
+    width: 100%;
+  }
+
+  #sort-select {
+    width: 100%;
+  }
+
+  .add-all-btn {
+    margin: 0;
+    width: 100%;
+  }
+}
+/* Recommendations Section Styles */
+.recommendations-slider-container {
+  margin: 40px auto;
+  padding: 40px 0;
+  background-color: #ffffff;
+  box-shadow: 0 10px 40px rgba(94, 53, 177, 0.1);
+  border-radius: 16px;
+  border-bottom: 1px solid var(--border-color);
+  width: 90%;
+  max-width: 1200px;
+  min-width: 320px;
+}
+
+.recommendations h2 {
+  color: var(--primary-dark) !important;
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.recommendations h2:after {
+  content: "";
+  position: absolute;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light)) !important;
+  bottom: 0;
+  left: 0;
+  border-radius: 3px;
+}
+.recommendations-slider {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative; /* This is crucial */
+  padding: 0 40px; /* Add padding to prevent arrows from overlapping content */
+}
+
+.recommendations-slider h2 {
+  color:  #6a1b9a !important;
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  position: relative;
+  padding-bottom: 15px;
+  text-align: center;
+}
+
+.recommendations-slider h2:after {
+  content: "" !important;
+position: absolute !important;
+width: 80px !important;
+height: 4px !important;
+background: linear-gradient(90deg, var(--primary), var(--primary-light)) !important;
+bottom: 0 !important;
+left: 50% !important;
+transform: translateX(-50%) !important;
+border-radius: 10px !important;
+}
+
+
+.recommendations-slider-content {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  padding: 20px 10px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.recommendations-slider-content::-webkit-scrollbar {
+  display: none;
+}
+
+.recommendations-slider-item {
+  flex: 0 0 23%;
+  margin: 0 1%;
+  height: 100%; /* Make sure items take full height */
+  display: flex;
+  flex-direction: column;
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background-color: #6a1b9a; /* Changed from var(--primary) */
+  color: white; /* Changed from var(--text-light) */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Changed from var(--shadow) */
+  transition: all 0.3s ease; /* Changed from var(--transition) */
+}
+
+.slider-arrow:hover {
+  background-color: #5d1089; /* Changed from var(--primary-dark) */
+  transform: translateY(-50%) scale(1.1);
+}
+
+.slider-arrow.left {
+  left: 10px; /* Changed from -50px */
+}
+
+.slider-arrow.right {
+  right: 10px; /* Changed from -50px */
+}
+
+
+.recommendation-item-img-container {
+  width: 100%;
+  height: 180px;
+  display: block;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 15px;
+  position: relative;
+border: none !important;
+}
+
+/* Add these styles to your existing <style> tag */
+.recommendation-item-img-container {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.discounted-price {
+  color: green;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.discount-info {
+  font-size: 0.8rem;
+  color: #c62828;
+  background-color: #f8f4ff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.stock-message {
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  margin: 10px 0;
+  width: fit-content;
+}
+
+@media (max-width: 1200px) {
+  .slider-arrow.left {
+    left: -30px; /* Remove or change to positive value */
+  }
+
+  .slider-arrow.right {
+    right: -30px; /* Remove or change to positive value */
+  }
+}
+
+@media (max-width: 768px) {
+  .slider-arrow {
+    width: 30px;
+    height: 30px;
+  }
+
+  .slider-arrow.left {
+    left: -20px; /* Remove or change to positive value */
+  }
+
+  .slider-arrow.right {
+    right: -20px; /* Remove or change to positive value */
+  }
+}
+
+.slider-arrow{
+  background-color: #6a1b9a;
+}
+
+@media (max-width: 992px) {
+  .recommendations-slider-item {
+    flex: 0 0 48%;
+  }
+}
+@media (max-width: 768px) {
+  .recommendations-slider {
+    padding: 0 30px; /* Reduce padding on smaller screens */
+  }
+
+  .slider-arrow {
+    width: 30px;
+    height: 30px;
+  }
+
+  .slider-arrow.left {
+    left: 5px;
+  }
+
+  .slider-arrow.right {
+    right: 5px;
+  }
+}
+
+
+.recommendation-item-img-container img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+}
+
+.recommendation-item-img-container .hover-image {
+  opacity: 0;
+}
+
+.recommendation-item:hover .hover-image {
+  opacity: 1;
+}
+
+.recommendation-item:hover .main-image {
+  opacity: 0;
+}
+
+.recommendation-item-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Allow content to grow and push button to bottom */
+  padding: 10px 0;
+  border: none !important;
+  text-align: center;
+}
+
+.add-to-cart {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%); /* This centers the button properly */
+  max-width: 200px;
+  padding: 8px 15px;
+  font-size: 14px;
+  margin-top: 15px;
+  text-align: center;
+  white-space: nowrap;
+  background: #5d1089 !important; 
+  z-index: 2; /* Ensure it's above other elements */
+  transition: background 0.3s, transform 0.3s; /* Smooth transition */
+}
+
+.add-to-cart:hover {
+  background: #5d1089; /* Darker purple on hover */
+  transform: translateX(-50%) translateY(-2px); /* Maintain centering while adding lift effect */
+}
+
+.add-to-cart:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+}
+
+
+/* Ensure all recommendation items have the same height */
+.recommendations-slider-item {
+  height: 100%;
+  display: flex;
+}
+
+
+
+.recommendation-item-img-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* Keep aspect ratio */
+}
+/* Fixed height recommendation cards */
+.recommendations-slider-item {
+  flex: 0 0 23%;
+  margin: 0 1%;
+  min-height: 400px; /* Set a minimum height for all cards */
+  display: flex;
+}
+
+.recommendation-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 380px; /* Fixed height for all items */
+  padding: 15px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius:10px !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  transition: var(--transition);
+  overflow: hidden;
+  text-decoration: none !important; /* Add this line */
+}
+
+.recommendation-item-img-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+
+
+/* Product title with fixed height and ellipsis for overflow */
+.recommendation-item-content h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  line-height: 1.4;
+  height: 44px; /* Fixed height for 2 lines of text */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+}
+
+
+
+/* Ensure price container has fixed height */
+.rprice-container {
+  margin: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  height: 40px; /* Fixed height for price area */
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 992px) {
+  .recommendations-slider-item {
+    flex: 0 0 48%;
+  }
+}
+
+@media (max-width: 768px) {
+  .recommendations-slider-item {
+    flex: 0 0 100%;
+    min-height: 380px; /* Slightly reduce minimum height on mobile */
+  }
+}
+
+.recommendation-item h3 {
+  font-size: 1rem;
+  margin: 0 0 10px 0;
+  color: #333;
+  font-weight: 600;
+  min-height: 40px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: center;
+  text-decoration: none !important; /* Add this line */
+}
+
+/* Make sure links don't have underline */
+.recommendation-item a {
+  text-decoration: none !important;
+}
+
+.rprice-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #545252;
+  font-size: 14px;
+}
+
+.discounted-price {
+  color: green;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.discount-info {
+  font-size: 0.8rem;
+  color: #c62828;
+  background-color: #f8f4ff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.stock-message {
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  margin: 10px auto;
+  width: fit-content;
+}
+
+/* Stock status classes to match wishlist */
+.stock-message.in-stock {
+  color: #4caf50;
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+.stock-message.low-stock {
+  color: #ff9800;
+  background-color: rgba(255, 152, 0, 0.1);
+}
+
+.stock-message.out-of-stock {
+  color: #f44336;
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+
+.recommendation-item-img-container img {
+  max-width: 90%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+
+.recommendation-item:hover:after {
+  opacity: 1;
+}
+
+/* Price Highlight on Hover */
+.recommendation-item:hover .price {
+  color: var(--primary-dark);
+  transform: scale(1.05);
+  display: inline-block;
+}
+
+/* Add subtle pulse animation on hover */
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 0 0 rgba(179, 157, 219, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(179, 157, 219, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(179, 157, 219, 0); }
+}
+
+.recommendation-item:hover {
+  animation: pulse-glow 1.5s ease-out;
+  border: 1px solid #864fa9 !important;
+  transform: scale(1.01);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(94, 53, 177, 0.15);
+
+}
+
+.recommendation-item-img-container img {
+    transition: transform 0.5s ease;
+}
+
+.recommendation-item-img-container:hover img {
+    transform: scale(1.05);
+}
+
+/* Style for making product title links look good */
+.recommendation-title-link {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+.recommendation-title-link:hover {
+  text-decoration: none;
+}
+
+.recommendation-title-link:hover h3 {
+    color: #9c27b0;
+    text-decoration: underline;
+}
+
+/* Make sure the container doesn't create extra space */
+.recommendations-slider-item {
+    height: 100%;
+}
+
+
+
+.recommendation-item-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.recommendation-item-img-container .hover-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+.recommendation-item-img-container:hover .primary-image {
+    opacity: 0;
+}
+
+.recommendation-item-img-container:hover .hover-image {
+    opacity: 1;
+}
+.recommendation-item-img-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+  border: none !important;
+}
